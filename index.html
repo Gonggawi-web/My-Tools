@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boss's Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a90e2">
+</head>
+<body>
+
+    <header>
+        <h1>เครื่องมือผู้ช่วยของบอส</h1>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-link active" data-tab="dashboard">🎯 โฟกัสวันนี้</button>
+        <button class="tab-link" data-tab="prompts">📚 คลัง Prompt</button>
+        <button class="tab-link" data-tab="spinner">💡 ปั่นไอเดีย</button>
+    </nav>
+
+    <main>
+        <div id="dashboard" class="tab-content active">
+            <h2>🎯 โฟกัสวันนี้ (To-Do List)</h2>
+            <div class="input-area">
+                <input type="text" id="taskInput" placeholder="พิมพ์สิ่งที่ต้องทำ...">
+                <button id="addTaskButton">เพิ่ม</button>
+            </div>
+            <ul id="taskList">
+                </ul>
+        </div>
+
+        <div id="prompts" class="tab-content">
+            <h2>📚 คลัง Prompt เทพ</h2>
+            <div class="input-area column">
+                <input type="text" id="promptTitleInput" placeholder="ตั้งชื่อ Prompt (เช่น 'ถามนานา')">
+                <textarea id="promptTextInput" rows="4" placeholder="ใส่คำสั่ง Prompt..."></textarea>
+                <button id="savePromptButton">บันทึก Prompt</button>
+            </div>
+            <div id="promptList">
+                </div>
+        </div>
+
+        <div id="spinner" class="tab-content">
+            <h2>💡 โรงปั่นไอเดีย</h2>
+            <button id="spinButton" class="large-button">สุ่มไอเดียคลิป!</button>
+            <h3 id="ideaResult">---</h3>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(registration => {
+                    console.log('Service Worker ลงทะเบียนสำเร็จแล้วค่ะบอส!');
+                })
+                .catch(error => {
+                    console.log('Service Worker ล้มเหลว:', error);
+                });
+        }
+    </script>
+</body>
+</html>
